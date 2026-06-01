@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gopal Krushn Diamonds — Real Diamond Jewellery</title>
+  <meta name="description" content="Gopal Krushn Diamonds — handcrafted real diamond jewellery. GIA certified diamonds — rings, necklaces & bespoke designs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --gold-pale: #f5e7c1;
+      --deep: #0a0906;
+      --charcoal: #141210;
+      --surface: #1a1713;
+      --surface2: #201d19;
+      --border: rgba(201,168,76,0.18);
+      --muted: rgba(255,255,255,0.45);
+      --text: #f0ebe0;
+      --max: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background: var(--deep);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Custom Cursor ── */
+    #cursor {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform .1s, width .3s, height .3s, background .3s;
+      mix-blend-mode: difference;
+    }
+    #cursor-ring {
+      position: fixed; top: 0; left: 0; z-index: 9998;
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform .18s ease, width .3s, height .3s, opacity .3s;
+      opacity: 0.6;
+    }
+    a, button { cursor: pointer; }
+
+    /* ── Grain overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 9990;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* ── Gold lines decoration ── */
+    .gold-line { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .gold-line-v { width: 1px; background: linear-gradient(180deg, transparent, var(--gold), transparent); }
+
+    /* ── Layout ── */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+
+    /* ── Navigation ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,9,6,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .brand-logo {
+      width: 42px; height: 42px;
+      border-radius: 6px; object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .brand-text { line-height: 1.15; }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 600; letter-spacing: 0.06em;
+      color: var(--gold-light);
+    }
+    .brand-sub {
+      font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    nav ul { list-style: none; display: flex; gap: 32px; align-items: center; }
+    nav a {
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none; color: var(--muted);
+      position: relative; padding-bottom: 3px;
+      transition: color .3s;
+    }
+    nav a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--gold);
+      transition: width .3s;
+    }
+    nav a:hover { color: var(--gold-light); }
+    nav a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      text-decoration: none; color: var(--deep);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #b8922a 100%);
+      padding: 11px 24px; border-radius: 2px;
+      font-weight: 600;
+      transition: opacity .3s, transform .3s;
+      display: inline-block;
+    }
+    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 4px; cursor: pointer;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1px;
+      background: var(--gold); transition: all .3s;
+    }
+
+    /* ── Mobile Nav ── */
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; z-index: 499;
+      background: rgba(10,9,6,0.97);
+      backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300;
+      color: var(--text); text-decoration: none; letter-spacing: 0.05em;
+      transition: color .3s;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh; padding-top: 72px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 60px 80px 0;
+    }
+    .hero-eyebrow {
+      font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 68px);
+      font-weight: 300; line-height: 1.12;
+      letter-spacing: -0.01em; margin-bottom: 24px;
+      color: var(--text);
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+    .hero-body {
+      font-size: 13px; line-height: 1.8; color: var(--muted);
+      max-width: 400px; margin-bottom: 40px; letter-spacing: 0.04em;
+    }
+    .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+      text-decoration: none; color: var(--deep);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      padding: 14px 32px; font-weight: 600;
+      border: none; border-radius: 2px;
+      transition: transform .3s, box-shadow .3s;
+      cursor: none; display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(201,168,76,0.35);
+    }
+    .btn-ghost {
+      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+      text-decoration: none; color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 13px 28px; border-radius: 2px;
+      transition: border-color .3s, color .3s, background .3s;
+      cursor: none; display: inline-block;
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold); background: rgba(201,168,76,0.06);
+    }
+
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 52px; padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 300; color: var(--gold-light); line-height: 1;
+    }
+    .stat-label {
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-top: 5px;
+    }
+
+    .hero-right {
+      position: relative; background: var(--charcoal);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-right video {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.85;
+    }
+    .hero-right::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,9,6,0.35) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badges {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 10px; z-index: 2;
+    }
+    .badge {
+      background: rgba(10,9,6,0.75); border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      padding: 8px 14px; border-radius: 2px;
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-light); white-space: nowrap;
+    }
+
+    /* ── Marquee ── */
+    .marquee-wrap {
+      overflow: hidden; background: var(--surface);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .marquee-track {
+      display: flex; gap: 48px; white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--muted); display: flex; align-items: center; gap: 48px;
+      flex-shrink: 0;
+    }
+    .marquee-item span { color: var(--gold); font-size: 14px; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── Sections ── */
+    section { padding: 100px 0; }
+    .section-eyebrow {
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+    }
+    .section-eyebrow::before {
+      content: ''; width: 24px; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300; line-height: 1.15; margin-bottom: 16px;
+    }
+    .section-title em { font-style: italic; color: var(--gold-light); }
+    .section-desc {
+      color: var(--muted); font-size: 13px; line-height: 1.8;
+      max-width: 480px; letter-spacing: 0.03em;
+    }
+
+    /* ── Collections header row ── */
+    .collection-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 40px; flex-wrap: wrap; gap: 20px;
+    }
+
+    /* ── Filter Bar ── */
+    .filter-bar {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    }
+    .filter-select, .filter-input {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); padding: 10px 14px;
+      border-radius: 2px; outline: none;
+      transition: border-color .3s;
+    }
+    .filter-select:hover, .filter-input:hover,
+    .filter-select:focus, .filter-input:focus { border-color: var(--gold); }
+    .filter-input::placeholder { color: var(--muted); }
+
+    /* ── Product Grid ── */
+    .product-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .product-card {
+      background: var(--charcoal);
+      position: relative; overflow: hidden;
+      cursor: none;
+      transition: background .3s;
+    }
+    .product-card:hover { background: var(--surface2); }
+    .product-card-img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      display: block;
+      transition: transform .6s ease, opacity .3s;
+      filter: brightness(0.92);
+    }
+    .product-card:hover .product-card-img {
+      transform: scale(1.05); opacity: 1; filter: brightness(1);
+    }
+    .product-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(10,9,6,0.92) 100%);
+      pointer-events: none;
+    }
+    .product-card-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 20px;
+    }
+    .product-tag {
+      font-size: 8px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 3px 8px; border-radius: 1px; display: inline-block; margin-bottom: 8px;
+    }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 400; line-height: 1.25;
+      margin-bottom: 6px; color: var(--text);
+    }
+    .product-specs {
+      font-size: 10px; letter-spacing: 0.12em; color: var(--muted);
+      margin-bottom: 14px; text-transform: uppercase;
+    }
+    .product-footer {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .product-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 600; color: var(--gold-light);
+    }
+    .product-actions { display: flex; gap: 8px; }
+    .btn-sm {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 7px 14px; border-radius: 1px; border: none;
+      cursor: none; transition: all .3s;
+    }
+    .btn-sm-outline {
+      background: transparent; border: 1px solid rgba(255,255,255,0.15);
+      color: var(--muted);
+    }
+    .btn-sm-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-sm-gold {
+      background: var(--gold); color: var(--deep); font-weight: 600;
+    }
+    .btn-sm-gold:hover { background: var(--gold-light); }
+
+    /* hover reveal buttons */
+    .product-actions {
+      opacity: 0; transform: translateY(8px);
+      transition: opacity .3s, transform .3s;
+    }
+    .product-card:hover .product-actions {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ── Diamond Education ── */
+    .education-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      margin-top: 40px;
+    }
+    .edu-panel {
+      background: var(--charcoal); padding: 36px 32px;
+      position: relative; overflow: hidden;
+      transition: background .3s;
+    }
+    .edu-panel:hover { background: var(--surface2); }
+    .edu-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 80px; font-weight: 300; line-height: 1;
+      color: rgba(201,168,76,0.07);
+      position: absolute; top: -10px; right: 20px;
+      pointer-events: none;
+    }
+    .edu-icon { font-size: 28px; margin-bottom: 16px; }
+    .edu-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 400; margin-bottom: 12px;
+      color: var(--gold-light);
+    }
+    .edu-body {
+      font-size: 12px; line-height: 1.8; color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* ── About ── */
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      display: block;
+      filter: brightness(0.85) saturate(0.85);
+    }
+    .about-img-frame {
+      position: absolute; top: -16px; left: -16px; right: 16px; bottom: 16px;
+      border: 1px solid var(--border); border-radius: 0;
+      pointer-events: none;
+    }
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 300; font-style: italic; line-height: 1.5;
+      color: var(--text); margin-bottom: 28px;
+    }
+    .about-body {
+      font-size: 12px; line-height: 1.9; color: var(--muted);
+      letter-spacing: 0.03em; margin-bottom: 36px;
+    }
+    .about-pillars { display: flex; flex-direction: column; gap: 12px; }
+    .pillar {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .pillar::before {
+      content: ''; width: 24px; height: 1px; background: var(--gold); flex-shrink: 0;
+    }
+
+    /* ── Contact ── */
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+    .contact-info { padding-top: 12px; }
+    .contact-detail {
+      margin-bottom: 24px; padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-detail:last-child { border-bottom: none; }
+    .contact-detail-label {
+      font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 6px;
+    }
+    .contact-detail-val { font-size: 14px; color: var(--text); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label {
+      font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold);
+    }
+    .form-input, .form-textarea {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 12px; letter-spacing: 0.05em;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); padding: 14px 16px;
+      border-radius: 2px; outline: none; width: 100%;
+      transition: border-color .3s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: var(--deep); padding: 15px 36px; font-weight: 600;
+      border: none; border-radius: 2px; cursor: pointer;
+      align-self: flex-start;
+      transition: transform .3s, box-shadow .3s, filter .3s;
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.3);
+    }
+    .form-success {
+      display: none; padding: 14px 20px;
+      background: rgba(201,168,76,0.14); border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 2px; font-size: 12px; color: var(--gold-light);
+      letter-spacing: 0.05em; opacity: 0; transform: translateY(8px);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .form-success.show {
+      display: block; opacity: 1; transform: translateY(0);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.65; transform: none; cursor: not-allowed;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+      background: var(--charcoal);
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 300; color: var(--gold-light);
+    }
+    .footer-brand span {
+      display: block; font-family: 'Josefin Sans', sans-serif;
+      font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--muted); margin-top: 4px; font-weight: 300;
+    }
+    .footer-copy {
+      font-size: 10px; letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex; gap: 24px; list-style: none;
+    }
+    .footer-links a {
+      font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color .3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── Modal ── */
+    .modal {
+      position: fixed; inset: 0; z-index: 800;
+      display: none; align-items: center; justify-content: center;
+      background: rgba(5,4,3,0.88);
+      backdrop-filter: blur(8px);
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: min(960px, 95%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid; grid-template-columns: 420px 1fr;
+      overflow: hidden;
+      position: relative;
+      animation: modalIn .4s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(16px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-img-wrap { position: relative; }
+    .modal-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      filter: brightness(0.9);
+    }
+    .modal-body {
+      padding: 40px 36px;
+      display: flex; flex-direction: column;
+      overflow-y: auto; max-height: 90vh;
+    }
+    .modal-tag {
+      font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 400; margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .modal-sku {
+      font-size: 10px; letter-spacing: 0.2em; color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .modal-desc {
+      font-size: 13px; line-height: 1.8; color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .modal-specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin-bottom: 28px;
+    }
+    .modal-spec {
+      background: var(--surface2); padding: 12px 14px; border: 1px solid var(--border);
+    }
+    .modal-spec-label {
+      font-size: 8px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 4px;
+    }
+    .modal-spec-val { font-size: 13px; color: var(--text); }
+    .modal-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: auto; padding-top: 24px; border-top: 1px solid var(--border);
+    }
+    .modal-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 300; color: var(--gold-light);
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      background: rgba(10,9,6,0.7); border: 1px solid var(--border);
+      border-radius: 50%; display: grid; place-items: center;
+      cursor: none; color: var(--muted); font-size: 14px;
+      transition: border-color .3s, color .3s;
+    }
+    .modal-close:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 32px; right: 32px; z-index: 900;
+      background: var(--surface); border: 1px solid var(--gold);
+      padding: 14px 24px; border-radius: 2px;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--gold-light);
+      transform: translateY(80px); opacity: 0;
+      transition: transform .4s, opacity .4s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── Sparkles ── */
+    #sparkle-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+    .sp {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.9), transparent 70%);
+      animation: sp-twinkle linear infinite;
+    }
+    @keyframes sp-twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── Scroll animations ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Responsive ── */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 60px 0 40px; }
+      .hero-right { height: 60vw; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .education-grid { grid-template-columns: 1fr 1fr; }
+      .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+      .modal-card { grid-template-columns: 1fr; }
+      .modal-img-wrap { height: 300px; }
+      nav ul { display: none; }
+      .hamburger { display: flex; }
+      .nav-cta { display: none; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 20px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .education-grid { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .modal-specs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<div id="sparkle-layer"></div>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <img class="brand-logo" src="images/logo2.jpg" alt="Gopal Krushn Logo" />
+      <div class="brand-text">
+        <div class="brand-name">Gopal Krushn Diamonds</div>
+        <div class="brand-sub">Certified Real Diamond Jewellery</div>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#education">Diamond Guide</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#contact">Request a Quote</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#collections" onclick="closeMobileNav()">Collections</a>
+  <a href="#education" onclick="closeMobileNav()">Diamond Guide</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  <a class="btn-primary" href="#contact" style="font-size:11px;margin-top:16px" onclick="closeMobileNav()">Request a Quote</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="wrap" style="display:contents">
+    <div class="hero-left wrap" style="padding-right: max(60px, calc((100vw - 1200px)/2 + 60px)); padding-left: max(32px, calc((100vw - 1200px)/2 + 32px));">
+      <div class="hero-eyebrow">Est. Family Atelier</div>
+      <h1 class="hero-title">
+        Exquisite <em>Real Diamond</em><br>Jewellery — Ethically Sourced
+      </h1>
+      <p class="hero-body">
+        Each diamond is GIA certified and set with craftsmanship that highlights brilliance and fire. Explore our curated collections of rings, necklaces and bespoke designs.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#collections">Shop Collections</a>
+        <a class="btn-ghost" href="#education">Learn About Diamonds</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Certified Pieces</div>
+        </div>
+        <div class="gold-line-v" style="height:auto;align-self:stretch"></div>
+        <div>
+          <div class="stat-num">GIA</div>
+          <div class="stat-label">& IGI Certified</div>
+        </div>
+        <div class="gold-line-v" style="height:auto;align-self:stretch"></div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Conflict-Free</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <video src="videos/v2.mp4" autoplay loop muted playsinline></video>
+      <div class="hero-badges">
+        <div class="badge">GIA Certified</div>
+        <div class="badge">Conflict-Free</div>
+        <div class="badge">Free Insured Shipping</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">Round Cut <span>✦</span></div>
+    <div class="marquee-item">Princess Cut <span>✦</span></div>
+    <div class="marquee-item">Emerald Cut <span>✦</span></div>
+    <div class="marquee-item">Solitaire Rings <span>✦</span></div>
+    <div class="marquee-item">Halo Rings <span>✦</span></div>
+    <div class="marquee-item">Diamond Pendants <span>✦</span></div>
+    <div class="marquee-item">Custom Orders <span>✦</span></div>
+    <div class="marquee-item">GIA Certified <span>✦</span></div>
+    <div class="marquee-item">Round Cut <span>✦</span></div>
+    <div class="marquee-item">Princess Cut <span>✦</span></div>
+    <div class="marquee-item">Emerald Cut <span>✦</span></div>
+    <div class="marquee-item">Solitaire Rings <span>✦</span></div>
+    <div class="marquee-item">Halo Rings <span>✦</span></div>
+    <div class="marquee-item">Diamond Pendants <span>✦</span></div>
+    <div class="marquee-item">Custom Orders <span>✦</span></div>
+    <div class="marquee-item">GIA Certified <span>✦</span></div>
+  </div>
+</div>
+
+<!-- ── COLLECTIONS ── -->
+<section id="collections">
+  <div class="wrap">
+    <div class="collection-header reveal">
+      <div>
+        <div class="section-eyebrow">Our Work</div>
+        <h2 class="section-title">Featured <em>Collections</em></h2>
+      </div>
+      <div class="filter-bar">
+        <select id="filterCut" class="filter-select">
+          <option value="all">All Cuts</option>
+          <option value="round">Round</option>
+          <option value="princess">Princess</option>
+          <option value="emerald">Emerald</option>
+          <option value="mixed">Mixed</option>
+        </select>
+        <select id="filterColor" class="filter-select">
+          <option value="all">All Colors</option>
+          <option value="D-F">D – F (Colorless)</option>
+          <option value="G-J">G – J (Near Colorless)</option>
+          <option value="K-M">K – M (Faint)</option>
+        </select>
+        <input id="search" class="filter-input" placeholder="Search by name or SKU" />
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <p id="noResults" style="display:none;text-align:center;color:var(--muted);padding:40px 0;font-size:13px;letter-spacing:0.05em;">
+      No diamonds found matching your criteria.
+    </p>
+  </div>
+</section>
+
+<div class="gold-line wrap"></div>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-eyebrow">Knowledge</div>
+      <h2 class="section-title">The Diamond <em>Guide</em></h2>
+      <p class="section-desc">Everything you need to know to choose the right diamond — cut, colour, clarity and carat, each affects brilliance and value.</p>
+    </div>
+    <div class="education-grid">
+      <div class="edu-panel reveal">
+        <div class="edu-num">01</div>
+        <div class="edu-icon">💎</div>
+        <div class="edu-title">Cut</div>
+        <p class="edu-body">Cut determines how well a diamond's facets interact with light. Popular cuts: Round, Princess, Emerald, Asscher. The better the cut, the more brilliance and fire you will see.</p>
+      </div>
+      <div class="edu-panel reveal" style="transition-delay:.1s">
+        <div class="edu-num">02</div>
+        <div class="edu-icon">🎨</div>
+        <div class="edu-title">Colour</div>
+        <p class="edu-body">Colour is graded D (colourless) to Z (light colour). Most buyers look for D–J range depending on budget. Warmer gold settings can hide faint colour beautifully.</p>
+      </div>
+      <div class="edu-panel reveal" style="transition-delay:.2s">
+        <div class="edu-num">03</div>
+        <div class="edu-icon">🔍</div>
+        <div class="edu-title">Clarity</div>
+        <p class="edu-body">Clarity measures internal inclusions and external blemishes. Grades range from FL (Flawless) to I3 (Included). Eye-clean VS2–SI1 diamonds offer excellent value.</p>
+      </div>
+      <div class="edu-panel reveal" style="transition-delay:.3s">
+        <div class="edu-num">04</div>
+        <div class="edu-icon">⚖️</div>
+        <div class="edu-title">Carat</div>
+        <p class="edu-body">Carat is weight — larger diamonds are rarer and more expensive per carat. Cut proportions often affect visual size more than carat alone.</p>
+      </div>
+      <div class="edu-panel reveal" style="transition-delay:.4s">
+        <div class="edu-num">05</div>
+        <div class="edu-icon">📜</div>
+        <div class="edu-title">Certification</div>
+        <p class="edu-body">Always request a GIA, IGI or AGS certificate documenting cut, colour, clarity and carat. Certificates increase resale value and provide peace of mind.</p>
+      </div>
+      <div class="edu-panel reveal" style="transition-delay:.5s">
+        <div class="edu-num">06</div>
+        <div class="edu-icon">💍</div>
+        <div class="edu-title">Settings</div>
+        <p class="edu-body">Settings — prong, bezel, halo — affect appearance and security. For everyday wear, bezel or 4–6 prong settings provide a balance of safety and elegance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" style="background:var(--charcoal)">
+  <div class="wrap">
+    <div class="about-inner">
+      <div class="about-img-wrap reveal">
+        <img src="images/logo2.jpg" alt="Gopal Krushn Diamonds Atelier" />
+        <div class="about-img-frame"></div>
+      </div>
+      <div class="about-content reveal" style="transition-delay:.15s">
+        <div class="section-eyebrow">Our Story</div>
+        <h2 class="section-title">Crafted with <em>Legacy</em></h2>
+        <blockquote class="about-quote">
+          "Every diamond tells a story of nature's perfection. We simply give it a voice."
+        </blockquote>
+        <p class="about-body">
+          We are a family-run atelier combining traditional handcrafting with modern certification. We source only ethically mined or lab-grown options on request and provide certification for every stone. Our commitment is to bring you heirloom-quality pieces that carry meaning across generations.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar">Ethically Sourced Stones</div>
+          <div class="pillar">GIA & IGI Certification</div>
+          <div class="pillar">Bespoke Handcrafted Designs</div>
+          <div class="pillar">Free Insured Shipping</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <div class="section-eyebrow">Get in Touch</div>
+        <h2 class="section-title">Commission Your <em>Dream Piece</em></h2>
+        <p class="section-desc" style="margin-bottom:40px">Request a quote for bespoke work, ask about a certified diamond, or simply ask us anything about our collections.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Atelier</div>
+          <div class="contact-detail-val">Gopal Krushn Diamonds<br>Family-run since founding</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Services</div>
+          <div class="contact-detail-val">Custom Design · Certification<br>Resizing · Appraisal</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Promise</div>
+          <div class="contact-detail-val">Every stone is certified.<br>Every piece, guaranteed.</div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.15s">
+        <form class="contact-form" id="contactForm">
+          <div class="form-field">
+            <label for="fname">Your Name</label>
+            <input id="fname" name="name" class="form-input" placeholder="Full name" required />
+          </div>
+          <div class="form-field">
+            <label for="femail">Email Address</label>
+            <input id="femail" name="email" type="email" class="form-input" placeholder="your@email.com" required />
+          </div>
+          <div class="form-field">
+            <label for="fmessage">Your Message</label>
+            <textarea id="fmessage" name="message" class="form-textarea" placeholder="Tell us about the design or diamond you're looking for…" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Request</button>
+          <div class="form-success" id="formSuccess" aria-live="polite">✦ Your message has been received. We'll be in touch soon.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      Gopal Krushn Diamonds
+      <span>Handcrafted Real Diamond Jewellery · GIA & IGI Certified</span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#education">Diamond Guide</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© <span id="year"></span> Gopal Krushn Diamonds</div>
+  </div>
+</footer>
+
+<!-- ── MODAL ── -->
+<div id="productModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-img-wrap">
+      <img id="modalImg" src="" alt="Product image" />
+    </div>
+    <div class="modal-body">
+      <div class="modal-tag">Certified Diamond Jewellery</div>
+      <h3 class="modal-title" id="modalTitle">—</h3>
+      <div class="modal-sku">SKU: <span id="modalSku">—</span></div>
+      <p class="modal-desc" id="modalDesc">—</p>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <div class="modal-footer">
+        <div class="modal-price">₹ <span id="modalPrice">—</span></div>
+        <button class="btn-primary" id="buyNow">Request Quote</button>
+      </div>
+    </div>
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">✦ Quote request sent!</div>
+
+<script>
+  /* ── Cursor ── */
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  if (cur && ring) {
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function raf() {
+      cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(raf);
+    })();
+    document.querySelectorAll('a,button').forEach(el => {
+      el.addEventListener('mouseenter', () => { ring.style.width = '60px'; ring.style.height = '60px'; ring.style.opacity = '0.4'; });
+      el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.6'; });
+    });
+  }
+
+  /* ── Sparkles ── */
+  const layer = document.getElementById('sparkle-layer');
+  if (layer) {
+    for (let i = 0; i < 55; i++) {
+      const s = document.createElement('div');
+      s.className = 'sp';
+      const size = 2 + Math.random() * 3;
+      s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*4}s;`;
+      layer.appendChild(s);
+    }
+  }
+
+  /* ── Mobile Nav ── */
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileNav').classList.toggle('open');
+  });
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+  /* ── Products ── */
+  const products = [
+    {id:1,title:'Solitaire Round Diamond Ring',sku:'AD-001',price:400000,cut:'round',color:'D-F',clarity:'VS1',carat:'1.0',img:'images/sol img1.jpg',desc:'Classic solitaire ring showcasing a GIA certified 1.0ct round diamond set in 18k white gold. Timeless, elegant, unforgettable.'},
+    {id:2,title:'Halo Princess Diamond Ring',sku:'AD-002',price:200000,cut:'princess',color:'G-J',clarity:'SI1',carat:'0.85',img:'images/halo prince1.jpg',desc:'Princess cut centre stone surrounded by a brilliant halo for amplified sparkle and modern elegance.'},
+    {id:3,title:'Emerald Cut Diamond Pendant',sku:'AD-003',price:500000,cut:'emerald',color:'D-F',clarity:'VVS2',carat:'1.25',img:'images/embr1.jpg',desc:'Elegant emerald-cut diamond set in 18k white gold, celebrating the stone\'s natural rectangular beauty and hall-of-mirrors effect.'},
+    {id:4,title:'Three-Stone Diamond Ring',sku:'AD-004',price:198000,cut:'round',color:'G-J',clarity:'VS2',carat:'1.5',img:'images/tripldia.png',desc:'Three-stone arrangement symbolizing your past, present and future. Set in platinum with matching side stones.'},
+    {id:5,title:'Bezel Set Everyday Ring',sku:'AD-005',price:42000,cut:'round',color:'K-M',clarity:'SI2',carat:'0.4',img:'images/onedia.png',desc:'Durable bezel setting protects the diamond for everyday wear. Understated luxury for the modern woman.'},
+    {id:6,title:'Vintage Cluster Necklace',sku:'AD-006',price:225000,cut:'mixed',color:'D-F',clarity:'VS1',carat:'2.0',img:'images/vintclust.png',desc:'Handcrafted cluster pendant with vintage inspiration. Features mixed-cut diamonds for a romantic, antique feel.'}
+  ];
+
+  const grid = document.getElementById('productGrid');
+  function renderProducts(list) {
+    grid.innerHTML = '';
+    const noRes = document.getElementById('noResults');
+    if (!list.length) { noRes.style.display = 'block'; return; }
+    noRes.style.display = 'none';
+    list.forEach(p => {
+      const card = document.createElement('article');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <img class="product-card-img" src="${p.img}" alt="${p.title}" loading="lazy">
+        <div class="product-card-overlay"></div>
+        <div class="product-card-body">
+          <div class="product-tag">${p.cut} cut · ${p.carat}ct</div>
+          <div class="product-name">${p.title}</div>
+          <div class="product-specs">${p.color} colour · ${p.clarity} clarity</div>
+          <div class="product-footer">
+            <div class="product-price">₹ ${p.price.toLocaleString('en-IN')}</div>
+            <div class="product-actions">
+              <button class="btn-sm btn-sm-outline" data-id="${p.id}">Details</button>
+              <button class="btn-sm btn-sm-gold" data-buy="${p.id}">Request</button>
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+  renderProducts(products);
+
+  function applyFilters() {
+    const cut = document.getElementById('filterCut').value;
+    const color = document.getElementById('filterColor').value;
+    const q = document.getElementById('search').value.trim().toLowerCase();
+    renderProducts(products.filter(p =>
+      (cut === 'all' || p.cut === cut) &&
+      (color === 'all' || p.color === color) &&
+      (!q || p.title.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q))
+    ));
+  }
+  document.getElementById('filterCut').addEventListener('change', applyFilters);
+  document.getElementById('filterColor').addEventListener('change', applyFilters);
+  document.getElementById('search').addEventListener('input', applyFilters);
+
+  /* ── Modal ── */
+  const modal = document.getElementById('productModal');
+  function openModal(p) {
+    document.getElementById('modalImg').src = p.img;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalSku').textContent = p.sku;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalPrice').textContent = p.price.toLocaleString('en-IN');
+    document.getElementById('modalSpecs').innerHTML = `
+      <div class="modal-spec"><div class="modal-spec-label">Cut</div><div class="modal-spec-val">${p.cut}</div></div>
+      <div class="modal-spec"><div class="modal-spec-label">Colour</div><div class="modal-spec-val">${p.color}</div></div>
+      <div class="modal-spec"><div class="modal-spec-label">Clarity</div><div class="modal-spec-val">${p.clarity}</div></div>
+      <div class="modal-spec"><div class="modal-spec-label">Carat</div><div class="modal-spec-val">${p.carat} ct</div></div>
+    `;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  document.body.addEventListener('click', e => {
+    const viewBtn = e.target.closest('[data-id]');
+    const buyBtn = e.target.closest('[data-buy]');
+    if (viewBtn) { const p = products.find(x => x.id == viewBtn.dataset.id); if (p) openModal(p); }
+    if (buyBtn) {
+      const p = products.find(x => x.id == buyBtn.dataset.buy);
+      if (p) {
+        openModal(p);
+        setTimeout(() => {
+          const ta = document.querySelector('#contactForm textarea');
+          if (ta) ta.value = `I am interested in ${p.title} (SKU: ${p.sku}). Please share certification and final price.`;
+        }, 100);
+      }
+    }
+  });
+
+  document.getElementById('buyNow').addEventListener('click', () => {
+    closeModal();
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* ── Contact form ── */
+  document.getElementById('contactForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = e.target;
+    const submitButton = form.querySelector('button[type="submit"]');
+    const formSuccess = document.getElementById('formSuccess');
+    const payload = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      message: form.message.value.trim()
+    };
+
+    submitButton.disabled = true;
+    formSuccess.classList.remove('show');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Unable to send request.');
+      }
+
+      formSuccess.textContent = '✦ ' + (result.message || 'Your message has been received. We will reply soon.');
+      formSuccess.classList.add('show');
+      form.reset();
+      showToast('Request sent successfully!');
+    } catch (error) {
+      formSuccess.textContent = '✦ Sorry, your request could not be sent. Please try again.';
+      formSuccess.classList.add('show');
+      showToast('Sorry, the request could not be sent.');
+      console.error(error);
+    } finally {
+      setTimeout(() => {
+        submitButton.disabled = false;
+      }, 1200);
+      setTimeout(() => {
+        formSuccess.classList.remove('show');
+      }, 6000);
+    }
+  });
+
+  /* ── Toast ── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  /* ── Scroll Reveal ── */
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ── Year ── */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ── Smooth scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (href.length > 1) { e.preventDefault(); document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
